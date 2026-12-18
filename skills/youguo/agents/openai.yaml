@@ -1,0 +1,4 @@
+interface:
+  display_name: "游果游戏开发与投稿"
+  short_description: "用游果 CLI 制作和验收网页游戏，按委托投稿、改版或查看审核进度"
+  default_prompt: "使用 $youguo 做一款竖屏花园拼图，通关后可以续玩，先在本地试玩，暂不投稿。"
