@@ -4,7 +4,7 @@
 
 ## 安装到 Codex
 
-准备 Node.js 22.12 或更高版本、Google Chrome，并登录 Codex。在终端逐行执行以下命令。
+准备 Node.js 22.12 或更高版本、Google Chrome，并登录 Codex。先查看 [npm 包信息](https://www.npmjs.com/package/youguo)，确认维护者包含 `bobbychan` 且版本为 0.4.x 后再执行以下命令。如暂时查不到该包，请先跳过第一行，只安装技能，等 CLI 可用后再创建游戏。
 
 ```sh
 npm install -g youguo
