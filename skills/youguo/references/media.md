@@ -1,6 +1,6 @@
 # 素材与中断
 
-先确认生成范围、费用限制、原工具、可复用的文件和分发权。选用的图片要解码并在实际场景中复验。封面遵循[方向与尺寸](orientation-and-covers.md)。`SOURCE.md` 说明来源、授权、用途及修改。可用 `.youguo/artifacts/evidence.json` 中的 members 构造 `provenance.json`，每个运行文件记录 name、sha256、source。rights 默认 unknown，证据齐全时才可填 clear。
+先确认生成范围、费用限制、原工具、可复用的文件和分发权。选用的图片要解码并在实际场景中复验。生成封面前先读[尺寸、构图与标题设计](orientation-and-covers.md)。`SOURCE.md` 说明来源、授权、用途及修改。可用 `.youguo/artifacts/evidence.json` 中的 members 构造 `provenance.json`，每个运行文件记录 name、sha256、source。rights 默认 unknown，证据齐全时才可填 clear。
 
 ## 恢复原任务
 

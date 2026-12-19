@@ -21,6 +21,8 @@ youguo skill --install --host codex
 
 ## 主封面
 
-横屏和竖屏游戏的主封面都优先使用 **800 × 1200** 的静态 WebP。横屏游戏可沿用 1280 × 720 横图。方形封面为 1000 × 1000，可选。封面比例不影响游戏启动方向。 [查看封面规范](skills/youguo/references/orientation-and-covers.md)
+横屏和竖屏游戏的主封面都优先使用 **800 × 1200** 的静态 WebP。横屏游戏可沿用 1280 × 720 横图。方形封面为 1000 × 1000，可选。封面比例不影响游戏启动方向。
+
+生成主封面时，默认把游戏名设计进画面，字形和配色呼应玩法。方形封面突出角色或道具，默认不加游戏名。 [查看封面规范](skills/youguo/references/orientation-and-covers.md)
 
 [游果 CLI](https://www.npmjs.com/package/youguo) · [游果技能](https://skills.sh/mtn-cn/youguo-skills/youguo) · [技能说明](skills/youguo/SKILL.md)
