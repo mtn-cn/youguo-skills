@@ -18,6 +18,12 @@
 
 用户对标题另有要求时按委托设计。文字是设计建议，仅预检或复用成品时无需因文字重做封面或阻断投稿。
 
+## 封面视频（选填）
+
+可选上传 **5–15 秒** 的封面视频（含 5 秒和 15 秒，最多 20 MiB）。支持 MP4（H.264）和 WebM（VP8、VP9）。在 `youguo.json` 中设置 `"coverVideo": "preview.mp4"`，文件放在项目目录。没有视频时省略该字段，方形主封面仍必填。桌面列表悬停时静音预览，手机列表和详情页点击播放。
+
+优先剪取获准使用的实际游戏画面。静音时也应看得懂玩法。逐段检查画面、音频授权和是否泄露个人信息。先用 `youguo validate --offline` 校验，投稿前再预检。仅替换视频用 `--metadata-only --cover-video preview.mp4`，明确要求移除时才使用 `--remove-video`。保留两张图片及实际游戏方向，未要求视频时无需新增。
+
 ## 更换封面
 
 仅换主封面时按[版本](versions.md)使用 `--metadata-only --square-cover cover-square.webp`，保留竖版图和实际游戏方向。仅换竖版图用 `--cover cover.webp`。只有用户明确要求移除竖版图时才用 `--remove-cover`，不能移除方形主封面。
