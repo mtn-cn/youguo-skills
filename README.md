@@ -19,4 +19,8 @@ youguo skill --install --host codex
 
 > 请使用游果（youguo）技能做一款竖屏花园拼图，支持续关。测试手机和桌面视口后，给我本地试玩入口，暂不投稿。
 
+## 主封面
+
+横屏和竖屏游戏的主封面都优先使用 **800 × 1200** 的静态 WebP。横屏游戏可沿用 1280 × 720 横图。方形封面为 1000 × 1000，可选。封面比例不影响游戏启动方向。 [查看封面规范](skills/youguo/references/orientation-and-covers.md)
+
 [游果 CLI](https://www.npmjs.com/package/youguo) · [游果技能](https://skills.sh/mtn-cn/youguo-skills/youguo) · [技能说明](skills/youguo/SKILL.md)
