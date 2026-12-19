@@ -13,4 +13,4 @@
 - 游戏只使用 `window.YouguoSDK`。对存档和分数检查每个结果的 `ok`。`storage.get("progress")` 成功才有 `value` 和 `revision`。`null` 为空档，读失败不能当成空档。校验格式和语义，再以 `storage.set("progress", value, {ifRevision: revision})` 串行写入。对象含正安全整数 `schemaVersion`，嵌套最多 64 层，紧凑 UTF-8 JSON 至多 64 KiB。超时、冲突、未知格式都要保留原档，读档迟到且玩家已操作时给出选择。重试前回读，不重复发奖。
 - `score.getBest()` 区分 `null` 和零分。`score.submit(points)` 接受 0～2147483647 的整数，显示宿主确认的 `best`，低分不能覆盖高分。只在实际结算时调用。写分与写档独立处理。
 - 仅在成功后按 `scope` 标注 `device` 本机、`account` 账号、`preview` 隔离模拟。新窗口直链、无存储、断网仍可游玩，失败明确显示未保存。CLI 模拟的 device 也不能当成玩家站实测。
-- 改版用 `youguo test --env staging --baseline "$VERIFIED_LIVE_ZIP"`，由同一模拟身份验证旧包、候选包、旧包的往返。旧 ZIP 放在工程外，核对生效版本摘要。缺包标记未核实，禁止把候选包充作旧包。已知丢档、串档、分数倒退或虚报保存时停止投稿。
+- 改版用 `youguo test --baseline "$VERIFIED_LIVE_ZIP"`，由同一模拟身份验证旧包、候选包、旧包的往返。旧 ZIP 放在工程外，核对生效版本摘要。缺包标记未核实，禁止把候选包充作旧包。已知丢档、串档、分数倒退或虚报保存时停止投稿。
