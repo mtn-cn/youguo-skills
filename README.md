@@ -284,6 +284,7 @@ node --test tests/rules.test.mjs
 | 现象                                       | 怎么处理                                                                                                                                                                                                   |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `LOGIN_REQUIRED` 或 `UNAUTHORIZED`         | 确认使用同一系统账号，按第 3 节带上 `--store-key` 重新登录，在新终端用 `whoami` 验证。若仍失败，请管理员核对密钥有效期和启用状态。                                                                         |
+| `KEY_ENV`                                  | 检查密钥是否完整，有无多余的空格或换行。确认 `YOUGUO_API_URL` 指向发放 `YOUGUO_API_KEY` 的站点。按第 3 节重新登录，再用 `youguo whoami` 核对站点和身份。                                                   |
 | 新终端仍使用旧账号或提示 `ORIGIN_MISMATCH` | 环境变量优先于已保存的配置。检查终端启动配置和系统环境变量，移除旧的 `YOUGUO_API_URL` 和 `YOUGUO_API_KEY` 后，重启终端或 AI 工具。自定义过 `YOUGUO_HOME` 时，确认两个终端使用同一目录。                    |
 | `PERMISSION`                               | 检查 `whoami` 中的 `key.permissions` 和游戏授权范围。新游需 `game:create`，更新需 `game:read` 和 `game:update`，提交或复用源码需 `source:write`。查看历史还需 `version:read`，下载源码还需 `source:read`。 |
 | `BROWSER_MISSING`                          | 安装 Chrome 或将 `CHROME_BIN` 指向浏览器可执行文件，再运行 `test`。                                                                                                                                        |
