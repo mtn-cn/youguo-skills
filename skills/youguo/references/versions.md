@@ -12,7 +12,7 @@
 youguo update --game-id 42 --base 3 --metadata-only --square-cover cover-square.webp --change-log '仅换主封面' --dry-run
 ```
 
-只传委托指定的 `--name`、`--blurb`、`--cover`、`--square-cover` 或 `--remove-cover`。方形主封面不可删除，`--remove-cover` 仅移除选填的竖版图。复用原运行包、源码、有效报告与截图，不检出、不重测、不换游戏。核对预检只有预期变更，沿用源码仍需 `source:write`。缺材料时说明缺口，不拿相似游戏的文件代替。
+只传委托指定的 `--name`、`--blurb`、`--cover`、`--square-cover`、`--remove-cover`、`--cover-video` 或 `--remove-video`。方形主封面不可删除，`--remove-cover` 仅移除选填的竖版图。可选视频须为 5–15 秒。仅换视频使用 `--cover-video preview.mp4`，未指定时保留现有视频。复用原运行包、源码、有效报告与截图，不检出、不重测、不换游戏。核对预检只有预期变更，沿用源码仍需 `source:write`。缺材料时说明缺口，不拿相似游戏的文件代替。
 
 ## 接手或历史修复
 
