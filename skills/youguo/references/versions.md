@@ -4,15 +4,15 @@
 
 ## 只改简介或封面
 
-重新设计封面时按[封面设计](orientation-and-covers.md)区分主图和方图。只改游戏名时，若主图仍显示旧名，提醒用户，保留原图。
+重新设计封面时按[封面设计](orientation-and-covers.md)区分必填方形主封面和选填竖版封面。只改游戏名时，若竖版图仍显示旧名，提醒用户，保留原图。
 
 从不含其他检出记录的目录操作。核实当前最新基准和可复用文件 ID。只换主封面示例
 
 ```sh
-youguo update --game-id 42 --base 3 --metadata-only --cover cover.webp --change-log '仅换主封面' --dry-run
+youguo update --game-id 42 --base 3 --metadata-only --square-cover cover-square.webp --change-log '仅换主封面' --dry-run
 ```
 
-只传委托指定的 `--name`、`--blurb`、`--cover`、`--square-cover` 或 `--remove-square`。复用原运行包、源码、有效报告与截图，不检出、不重测、不换游戏。核对预检只有预期变更，沿用源码仍需 `source:write`。缺材料时说明缺口，不拿相似游戏的文件代替。
+只传委托指定的 `--name`、`--blurb`、`--cover`、`--square-cover` 或 `--remove-cover`。方形主封面不可删除，`--remove-cover` 仅移除选填的竖版图。复用原运行包、源码、有效报告与截图，不检出、不重测、不换游戏。核对预检只有预期变更，沿用源码仍需 `source:write`。缺材料时说明缺口，不拿相似游戏的文件代替。
 
 ## 接手或历史修复
 
