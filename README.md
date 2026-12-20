@@ -311,3 +311,15 @@ node --test tests/rules.test.mjs
 ---
 
 [游果 CLI](https://www.npmjs.com/package/youguo) · [游果技能](https://skills.sh/mtn-cn/youguo-skills/youguo) · [技能说明](skills/youguo/SKILL.md) · [封面规范](skills/youguo/references/orientation-and-covers.md)
+
+## 附带的三个手感技能（可选）
+
+游果技能之外还带三个做界面手感的技能，按需要单独叫：
+
+| 技能 | 做什么 | 什么时候用 |
+| --- | --- | --- |
+| `game-progress-tease` | 结算进度停在 90%–94%、呼吸灯、放大的「再来一局」、阶段式近完成目标 | 做结算页、想提高回访与「再来一局」点击率 |
+| `game-thumb-zone` | 赚钱的按钮放到底部 15%–35% 高度的右下弧线并放大 1.4 倍，返回/设置丢左上角 | 手机单手操作、按钮够不着 |
+| `game-reward-closure` | 领取奖励的 150ms 三段式：按钮压缩回弹 → 金币沿贝塞尔飞向顶栏 → 撞击时图标放大 1.2 倍并音调递增 | 领取奖励没有手感 |
+
+它们与 `youguo` 技能互补：`youguo` 管投稿与验收规范，这三个管「玩起来爽不爽」。
