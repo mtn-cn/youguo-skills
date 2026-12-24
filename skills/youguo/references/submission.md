@@ -4,6 +4,8 @@
 
 ## 新游示例
 
+发现 `.youguo/clone.json` 时先读[克隆](clone.md)。首次只用 `submit`，核对新名字、新 slug、来源及全新验收证据，检查目标与来源不同。禁止移除记录、复用原稿文件或向来源 ID 投稿。
+
 ```sh
 youguo whoami
 youguo doctor

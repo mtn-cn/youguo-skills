@@ -4,7 +4,7 @@
 
 **只在本地制作和试玩游戏，完成前两步即可。** 投稿、更新平台上的游戏或查询审核状态时，再配置游果 API 密钥。
 
-下文使用游果 CLI 0.5.1。运行 `youguo --version` 查看版本。旧版用户请先升级 CLI，再按本文操作。
+下文使用游果 CLI 0.6.0。运行 `youguo --version` 查看版本。旧版用户的首次升级方法见[工具、技能和 SDK](#工具技能和-sdk)。
 
 **命令速查**（npm 版 `youguo`）
 
@@ -253,6 +253,10 @@ youguo update --change-log "修复竖屏下首关提示被遮挡的问题"
 
 如果直接使用自己保留的工程，缺少检出记录，给两条 `update` 命令都补上 `--game-id 42 --base 3`。若源码取自第 2 版，再补 `--source-version 2`。这里的 3 是平台最新版本号，2 是你用来修改的源码版本号。
 
+### 克隆为独立新游戏
+
+内部受信任密钥需要单独授予「克隆游戏源码」，原作的当前生效版本也需要超级管理员授权。`youguo whoami` 返回 `key.canClone` 为真后，可用 `youguo clone "花园拼图"` 或 `youguo clone garden-puzzle --name "海岛拼图" --slug island-puzzle`。同名时按提示选择带引号的 `"#ID"`。克隆只在新目录取回源码，改名、换 slug、核实来源并重新验收后按新游戏投稿。
+
 ## 7. 其他常用命令
 
 ### 手动创建示例游戏
@@ -283,11 +287,18 @@ node --test tests/rules.test.mjs
 | 查看 SDK 版本和文件摘要              | `youguo sdk`                         |
 | 导出 SDK 脚本和类型文件到新目录      | `youguo sdk --dir client`            |
 | 用已核实的生效版运行包检查存档兼容性 | `youguo test --baseline ../live.zip` |
-| 更新 npm 全局安装的游果 CLI          | `npm update -g youguo`               |
+| 查看能否升级，保留现有版本           | `youguo upgrade --check`             |
+| 立即升级 npm 全局安装的游果 CLI      | `youguo upgrade`                     |
 | 解除当前 CLI 创建的技能链接          | `youguo skill --unlink --host codex` |
 | 卸载 CLI，建议先解除技能链接         | `npm uninstall -g youguo`            |
 
-`--host` 按第 1 节替换。通过 skills.sh 安装的技能请从原渠道管理。安装、升级和卸载时无需设置密钥环境变量。
+`--host` 按第 1 节替换。安装、升级和卸载时无需设置密钥环境变量。
+
+从 0.6.0 起，游果技能在开始制作、克隆、改版、验收或投稿时运行一次 `youguo upgrade --auto`。同一安装的检查结果保留 24 小时。日常命令不会自行联网升级。若 CLI 和技能都停留在旧版，首次请用 `npm install -g youguo@latest` 更新 CLI。已单独更新官方技能的旧版用户可由技能引导首次升级。
+
+用 `youguo upgrade --check` 只查看版本，用 `youguo upgrade` 立即检查并安装稳定新版。`--force` 可跳过自动检查缓存。跨主版本需要明确同意后运行 `youguo upgrade --allow-major`。设置 `YOUGUO_AUTO_UPGRADE=0` 可关闭自动升级。
+
+升级只处理 npm 全局安装。源码版、进行中的投稿和改过的随包技能会保留原状。网络或安装失败时可继续使用原版。随包链接会跟随 CLI 更新。通过 skills.sh 安装在共享目录的官方技能副本，只有来源可核实、内容未改动且新文件与 npm 包一致时才同步。自定义副本请通过原渠道管理。升级不需要投稿密钥，也不会改动游戏工程或项目内的 SDK。
 
 自定义技能目录时，用 `--skills-dir` 指定存放技能的父目录。云端环境可用 `--host cloud --prefix /opt/youguo` 将技能放在 `/opt/youguo/share/skills/youguo`。个人电脑通常使用默认目录即可。
 
